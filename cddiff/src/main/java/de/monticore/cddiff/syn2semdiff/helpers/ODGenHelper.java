@@ -46,8 +46,7 @@ public class ODGenHelper {
    * @return List of types as Strings.
    */
   public List<String> getSuperTypes(ASTCDClass astcdClass) {
-    List<ASTCDType> typeList = new ArrayList<>(CDDiffUtil.getAllSuperTypes(astcdClass, srcCD
-        .getCDDefinition()));
+    List<ASTCDType> typeList = new ArrayList<>(CDDiffUtil.getAllSuperTypes(astcdClass));
     List<String> typesString = new ArrayList<>();
     for (int i = typeList.size() - 1; i >= 0; i--) {
       String type = typeList.get(i).getSymbol().getInternalQualifiedName();

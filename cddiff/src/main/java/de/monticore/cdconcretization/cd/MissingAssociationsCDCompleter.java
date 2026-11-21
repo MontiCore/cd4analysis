@@ -159,8 +159,8 @@ public class MissingAssociationsCDCompleter extends AbstractCDCompleter {
     
     // Iterate over each type incarnation in rTypeIncarnation
     for (ASTCDType typeInc : rTypeIncarnation) {
-      Set<ASTCDType> typesToCheck = useInheritance ? CDDiffUtil.getAllSuperTypes(typeInc, cd) : Set
-          .of(typeInc);
+      Set<ASTCDType> typesToCheck = useInheritance ? CDDiffUtil.getAllSuperTypes(typeInc) : Set.of(
+          typeInc);
       
       // First, attempt to find a match among the specific association incarnations
       Optional<AssociationMatch> match = findAssociationToAnyOppositeTypeInc(typesToCheck,
@@ -226,7 +226,7 @@ public class MissingAssociationsCDCompleter extends AbstractCDCompleter {
     
     // For each type in the oppositeTypeIncarnations set we also check the super types
     Set<ASTCDType> oppositeTypeIncarnationSuperTypes = oppositeTypeIncarnations.stream().flatMap(
-        oType -> CDDiffUtil.getAllSuperTypes(oType, cd).stream()).collect(Collectors.toSet());
+        oType -> CDDiffUtil.getAllSuperTypes(oType).stream()).collect(Collectors.toSet());
     
     for (ASTCDAssociation assoc : associations) {
       // Check if the association "assoc" relates any of the superTypes with any of the

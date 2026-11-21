@@ -142,8 +142,8 @@ public class CDInheritanceHelper {
     Optional<CDTypeSymbol> optSrc = cd.getEnclosingScope().resolveCDTypeDown(srcName);
     Optional<CDTypeSymbol> optTarget = cd.getEnclosingScope().resolveCDTypeDown(targetName);
     if (optSrc.isPresent() && optTarget.isPresent()) {
-      return CDDiffUtil.getAllSuperTypes(optTarget.get().getAstNode(), cd.getCDDefinition())
-          .contains(optSrc.get().getAstNode());
+      return CDDiffUtil.getAllSuperTypes(optTarget.get().getAstNode()).contains(optSrc.get()
+          .getAstNode());
     }
     return false;
   }

@@ -276,8 +276,7 @@ public class Syn2SemDiffHelper {
    */
   public List<AssocStruct> getAllOtherAssocs(ASTCDType astcdClass, boolean isSource) {
     List<AssocStruct> list = new ArrayList<>();
-    Set<ASTCDType> superTypes = CDDiffUtil.getAllSuperTypes(astcdClass, isSource ? srcCD
-        .getCDDefinition() : tgtCD.getCDDefinition());
+    Set<ASTCDType> superTypes = CDDiffUtil.getAllSuperTypes(astcdClass);
     
     for (ASTCDType astcdClass1 : superTypes) {
       list.addAll(getOtherAssocs(astcdClass1, isSource, false));
@@ -288,8 +287,7 @@ public class Syn2SemDiffHelper {
   
   public List<AssocStruct> getAllOtherAssocsSpecCase(ASTCDType astcdClass, boolean isSource) {
     List<AssocStruct> list = new ArrayList<>();
-    Set<ASTCDType> superTypes = CDDiffUtil.getAllSuperTypes(astcdClass, isSource ? srcCD
-        .getCDDefinition() : tgtCD.getCDDefinition());
+    Set<ASTCDType> superTypes = CDDiffUtil.getAllSuperTypes(astcdClass);
     
     for (ASTCDType astcdClass1 : superTypes) {
       list.addAll(getOtherAssocs(astcdClass1, isSource, true));
@@ -1347,8 +1345,7 @@ public class Syn2SemDiffHelper {
   private void inheritAssociations(ASTCDCompilationUnit compilationUnit, boolean isSource) {
     List<ASTCDType> types = getTypes(compilationUnit);
     for (ASTCDType astcdClass : types) {
-      Set<ASTCDType> superTypes = CDDiffUtil.getAllSuperTypes(astcdClass, compilationUnit
-          .getCDDefinition());
+      Set<ASTCDType> superTypes = CDDiffUtil.getAllSuperTypes(astcdClass);
       superTypes.remove(astcdClass);
       
       for (ASTCDType superClass : superTypes) {
@@ -1969,8 +1966,8 @@ public class Syn2SemDiffHelper {
    */
   public boolean hasDiffSuper(ASTCDType astcdType) {
     Optional<ASTCDType> oldType = findMatchedTypeTgt(astcdType);
-    Set<ASTCDType> oldTypes = CDDiffUtil.getAllSuperTypes(oldType.get(), tgtCD.getCDDefinition());
-    Set<ASTCDType> newTypes = CDDiffUtil.getAllSuperTypes(astcdType, srcCD.getCDDefinition());
+    Set<ASTCDType> oldTypes = CDDiffUtil.getAllSuperTypes(oldType.get());
+    Set<ASTCDType> newTypes = CDDiffUtil.getAllSuperTypes(astcdType);
     for (ASTCDType class1 : oldTypes) {
       boolean foundMatch = false;
       for (ASTCDType type2 : newTypes) {

@@ -69,9 +69,8 @@ public class ExistingAssociationsCDCompleter extends AbstractCDCompleter {
     ASTCDType rRightType = ConcretizationHelper.getAssocRightType(rcd, rAssoc);
     
     // Get all supertypes of the left type and right type of the concrete association
-    Set<ASTCDType> cLeftSuperTypes = CDDiffUtil.getAllSuperTypes(cLeftType, ccd.getCDDefinition());
-    Set<ASTCDType> cRightSuperTypes = CDDiffUtil.getAllSuperTypes(rRightType, ccd
-        .getCDDefinition());
+    Set<ASTCDType> cLeftSuperTypes = CDDiffUtil.getAllSuperTypes(cLeftType);
+    Set<ASTCDType> cRightSuperTypes = CDDiffUtil.getAllSuperTypes(rRightType);
     
     BooleanMatchingStrategy<ASTCDType> typeIncStrategyMatchingSubTypes = context
         .getTypeIncStrategyMatchingSubTypes();

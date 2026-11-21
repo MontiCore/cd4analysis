@@ -127,7 +127,7 @@ public class DefaultAssocCompleter implements IAssociationCompleter {
     // Create a set to store the full hierarchy (all supertypes and subtypes) of the opposite type.
     Set<ASTCDType> typeFullHierarchy = new LinkedHashSet<>();
     typeFullHierarchy.add(oppositeType);
-    typeFullHierarchy.addAll(CDDiffUtil.getAllSuperTypes(oppositeType, ccd.getCDDefinition()));
+    typeFullHierarchy.addAll(CDDiffUtil.getAllSuperTypes(oppositeType));
     typeFullHierarchy.addAll(CDDiffUtil.getAllStrictSubTypes(oppositeType, ccd.getCDDefinition()));
     
     // Iterate over all associations in the current class diagram to detect potential conflicts.

@@ -151,8 +151,8 @@ public class DeepAssocConfStrategy extends BasicAssocConfStrategy {
    * the concrete type inherit from an incarnation of the reference type.
    */
   protected boolean checkRule3(ASTCDType concrete, ASTCDType ref) {
-    return CDDiffUtil.getAllSuperTypes(concrete, conCD.getCDDefinition()).stream().anyMatch(
-        supertype -> incMapping.isIncarnation(supertype, ref));
+    return CDDiffUtil.getAllSuperTypes(concrete).stream().anyMatch(supertype -> incMapping
+        .isIncarnation(supertype, ref));
   }
   
 }
