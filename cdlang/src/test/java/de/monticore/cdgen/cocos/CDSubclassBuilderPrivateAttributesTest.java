@@ -155,4 +155,23 @@ public class CDSubclassBuilderPrivateAttributesTest extends AbstractJavaGenCoCoT
     runTest(model, true);
   }
   
+  /*
+  public void invalidPrivateSetters() throws IOException {
+    String model = """
+        classdiagram invalidPrivateSetters {
+          <<builder>> class A;
+          <<builder>> class B extends A
+          {
+            private int oneB;
+            private String twoB;
+  
+            public void doSomething(int test) {
+                  this.oneA = test;
+                }
+          }
+        }
+    """;
+    runTest(model, true);
+  }
+  */
 }
