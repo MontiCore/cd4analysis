@@ -55,7 +55,7 @@ public class CDSubclassBuilderPrivateAttributesCoCo implements CDBasisASTCDClass
                 superclassBuilder = superClass.getModifier().getStereotype().contains("builder");
               }
             }
-            if (!superclassBuilder || hasPrivateAttributes) {
+            if (!superclassBuilder && hasPrivateAttributes) {
               superClassName = superClass.getName() != null ? node.getName() : "unnamed";
               break;
             }
