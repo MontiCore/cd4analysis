@@ -292,7 +292,7 @@ public class CDSubclassBuilderPrivateAttributesTest extends AbstractJavaGenCoCoT
   }
   
   /**
-   * This test checks teh following rule:
+   * This test checks the following rule:
    *
    * If the setter is public but there are no parameters,
    * the coco should throw an error.
@@ -300,9 +300,9 @@ public class CDSubclassBuilderPrivateAttributesTest extends AbstractJavaGenCoCoT
    * @throws IOException
    */
   @Test
-  public void invalidPrivateSetterNoParameters() throws IOException {
+  public void invalidSetterNoParameters() throws IOException {
     String model = """
-            classdiagram invalidPrivateSetterNoParameters {
+            classdiagram invalidSetterNoParameters {
               class A
               {
                 private int oneB;
