@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Tests for {@link CDSuperclassAttributesAccessible4Builders} (issue #121).
+ * Tests for {@link CDSuperclassAttributesAccessible4Builders}.
  */
 public class CDSuperclassAttributesAccessible4BuildersTest extends AbstractJavaGenCoCoTest {
   
