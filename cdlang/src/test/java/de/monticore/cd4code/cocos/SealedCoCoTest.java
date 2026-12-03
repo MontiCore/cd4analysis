@@ -76,9 +76,9 @@ public class SealedCoCoTest extends CD4CodeTestBasis {
   
   @Test
   public void testUnresolvablePermittedTypes() {
-    // reported by the completer and again by the type check, like for unresolvable supertypes;
-    // CDPermittedTypesAreSubtypes skips them
-    assertEquals(List.of("0xA0324", "0xA0324", "0xA0324", "0xA0324"), buildAndCheckAndGetErrorCodes(
+    // reported once per type, like for unresolvable supertypes; CDPermittedTypesAreSubtypes
+    // skips them
+    assertEquals(List.of("0xA0324", "0xA0324"), buildAndCheckAndGetErrorCodes(
         "SealedUnresolvablePermittedTypes.cd"), getJoinedErrors());
   }
   
