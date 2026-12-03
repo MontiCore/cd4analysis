@@ -300,7 +300,7 @@ public class CDSubclassBuilderPrivateAttributesTest extends AbstractJavaGenCoCoT
    * @throws IOException
    */
   @Test
-  public void invalidPrivateSetterNoParameters() throws IOException {
+  public void invalidSetterNoParameters() throws IOException {
     String model = """
             classdiagram invalidPrivateSetterNoParameters {
               class A
