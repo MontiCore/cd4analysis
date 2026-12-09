@@ -39,6 +39,10 @@ public abstract class CDGenTask extends MCAllFilesTask {
   @Input
   abstract Property<Boolean> getClass2MCNoJdk();
   
+  @Optional
+  @Input
+  abstract Property<String> getDSL();
+  
   /**
    * Whether CoCos should be checked, default is true
    *
@@ -88,6 +92,10 @@ public abstract class CDGenTask extends MCAllFilesTask {
     }
     if (getClass2MCNoJdk().isPresent() && getClass2MCNoJdk().get()) {
       list.add("--class2mc-no-jdk");
+    }
+    if (getDSL().isPresent()) {
+      list.add("-dsl");
+      list.add(getDSL().get());
     }
     if (!getTargetSymbolPath().isEmpty()) { // model paths
       List<Path> modelPath = new ArrayList<>();
