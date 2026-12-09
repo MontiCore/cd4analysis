@@ -102,7 +102,6 @@ public class CDGenTool extends CD4CodeTool {
    */
   public void run(String[] args) {
     CD4CodeMill.reset();
-    CD4CodeMill.init();
     
     Options options = initOptions();
     
@@ -122,6 +121,10 @@ public class CDGenTool extends CD4CodeTool {
       
       // set up the log
       setupLog(cmd);
+      
+      // initialize the mill (by default, cd4code, but dialects of the DSL are also possible)
+      initMill(cmd.hasOption("dsl") ? Optional.ofNullable(cmd.getOptionValue("dsl")) : Optional
+          .empty());
       
       final boolean c2mc = cmd.hasOption("c2mc");
       
@@ -430,7 +433,7 @@ public class CDGenTool extends CD4CodeTool {
         .desc("Sets the path for additional, handwritten classes.").build());
     
     options.addOption(Option.builder("c2mc").longOpt("class2mc").desc(
-        "Enables to resolve java classes in the model pat>h").build());
+        "Enables to resolve java classes in the model path").build());
     
     options.addOption(Option.builder().longOpt("class2mc-no-jdk").desc(
         "Does not resolve types from the installed JDK's standard library. Only the symbolpath is used.")
@@ -442,6 +445,9 @@ public class CDGenTool extends CD4CodeTool {
     options.addOption(org.apache.commons.cli.Option.builder("sd").longOpt("symboltabledecorated")
         .argName("file").hasArg().desc(
             "Serializes the decorated symbol table of the given artifact.").build());
+    
+    options.addOption(Option.builder("dsl").numberOfArgs(1).desc(
+        "Specifies a more precise DSL dialect of the CDs, such as `umlp.UMLP`").build());
     
     return options;
   }
@@ -600,6 +606,32 @@ public class CDGenTool extends CD4CodeTool {
    */
   public void completeSymbolTable(ASTCDCompilationUnit ast) {
     ast.accept(new CD4CodeSymbolTableCompleter(ast).getTraverser());
+  }
+  
+  /**
+   * Initializes the mill of CD4Code or a more specific mill.
+   * For example, a DSL might use replace keyword
+   *
+   * @param dslFQN , such as `de.monticore.cd4code.CD4Code` (which is the default for an absent
+   * optional)
+   */
+  public void initMill(Optional<String> dslFQN) {
+    if (dslFQN.isPresent()) {
+      try {
+        Class<?> millClass = Class.forName(dslFQN.get() + "Mill");
+        millClass.getMethod("init").invoke(null);
+      }
+      catch (ReflectiveOperationException e) {
+        // Any exception (class not found / class does not have an init method /
+        // etc.) is treated as a fatal error
+        Log.error("0xTODO: Unable to initialize Mill of DSL `" + dslFQN.get() + "`", e);
+        throw new IllegalStateException("0xTODO: Unable to initialize Mill of DSL `" + dslFQN.get()
+            + "`", e);
+      }
+    }
+    else {
+      CD4CodeMill.init();
+    }
   }
   
 }
