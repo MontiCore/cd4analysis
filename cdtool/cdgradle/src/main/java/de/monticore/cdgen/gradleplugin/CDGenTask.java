@@ -29,15 +29,15 @@ public abstract class CDGenTask extends MCAllFilesTask {
   
   @Optional
   @Input
-  abstract ListProperty<String> getOptions();
+  public abstract ListProperty<String> getOptions();
   
   @Optional
   @Input
-  abstract Property<Boolean> getClass2MC();
+  public abstract Property<Boolean> getClass2MC();
   
   @Optional
   @Input
-  abstract Property<Boolean> getClass2MCNoJdk();
+  public abstract Property<Boolean> getClass2MCNoJdk();
   
   /**
    * Whether CoCos should be checked, default is true
@@ -46,7 +46,7 @@ public abstract class CDGenTask extends MCAllFilesTask {
    */
   @Optional
   @Input
-  abstract Property<Boolean> getCoCos();
+  public abstract Property<Boolean> getCoCos();
   
   /**
    * If present, the original symbol tables will be exported into this directory
@@ -55,7 +55,7 @@ public abstract class CDGenTask extends MCAllFilesTask {
    */
   @Optional
   @OutputDirectory
-  abstract DirectoryProperty getOriginalSymbolOutput();
+  public abstract DirectoryProperty getOriginalSymbolOutput();
   
   /**
    * If present, the decorated symbol tables will be exported into this directory
@@ -64,7 +64,7 @@ public abstract class CDGenTask extends MCAllFilesTask {
    */
   @Optional
   @OutputDirectory
-  abstract DirectoryProperty getDecoratedSymbolOutput();
+  public abstract DirectoryProperty getDecoratedSymbolOutput();
   
   /**
    * the symbol path of the target artifact (e.g., containing the cd-runtime)
@@ -74,7 +74,7 @@ public abstract class CDGenTask extends MCAllFilesTask {
   @Optional
   @InputFiles
   @PathSensitive(PathSensitivity.RELATIVE)
-  abstract ConfigurableFileCollection getTargetSymbolPath();
+  public abstract ConfigurableFileCollection getTargetSymbolPath();
   
   @Override
   protected List<String> createArgList(Function<Path, String> handlePath) {
