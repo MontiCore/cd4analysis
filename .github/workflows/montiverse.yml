@@ -1,0 +1,33 @@
+# (c) https://github.com/MontiCore/monticore
+name: "MontiVerse: Test Changes Downstream"
+
+# Tests the changes of every branch and PR against the projects depending on this project (the MontiVerse)
+on:
+  push: # every branch of this repository (its result is also reported on the PR of the branch)
+    paths-ignore:
+      - "*.md" # do not run this pipeline if the only change was to markdown files
+  # PRs from forks: pull_request_target provides the secrets required to trigger the MontiVerse.
+  # This is safe, as no code of the PR is checked out or run by this workflow (it is built within the MontiVerse GitLab pipeline)
+  pull_request_target:
+    types: [ opened, synchronize, reopened ]
+    paths-ignore:
+      - "*.md"
+
+concurrency: # only test the latest commit of a branch/PR
+  group: ${{ github.repository }}-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  trigger-montiverse:
+    # Run on pushes of the original project (but not on PRs) or on PRs from forks
+    if: ${{ (github.event_name == 'push' && github.repository_owner == 'MontiCore') || (github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository) }}
+    uses: MontiCore/monticore/.github/workflows/call_montiverse_branch.yml@dev
+    with:
+      project: "cd4analysis"
+    permissions:
+      contents: read
+      pull-requests: write
+      statuses: write
+    secrets: inherit

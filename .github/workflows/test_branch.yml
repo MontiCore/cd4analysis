@@ -50,17 +50,7 @@ jobs:
           path: '**/target/test-results/*/TEST-*.xml'
           retention-days: 1
 
-  # Run the MontiVerse pipeline (tests this change on a suite of projects)
-  trigger-montiverse:
-    # do not run on PRs. Forked PRs are handled via report_proposed_changes[workflow_run].
-    if: ${{github.event_name  == 'push'}}
-    needs: [ build ]
-    uses: MontiCore/monticore/.github/workflows/call_montiverse_branch.yml@dev
-    with:
-      project: "CD4A"
-    permissions: # allow this action to give feedback on its checks
-      pull-requests: write
-    secrets: inherit
+  # The MontiVerse pipeline (tests this change on a suite of projects) runs in montiverse.yml
 
   # Check for duplicate error codes (starting with '"0x') and incorrect error codes (not 5 hex chars after the 0x)
   check-error-codes:
