@@ -15,10 +15,8 @@ on:
     types: [ trigger_after_upstream_deploy ]
 
 env:
-  GRADLE_VERSION: 8.14.4 # Gradle version used
   JAVA_VERSION: 21    # Java version used
   GRADLE_CLI_OPTS: "-Pci --build-cache -PgenTR=false --refresh-dependencies " # CLI options passed to Gradle
-  GRADLE_BUILD_ACTION_CACHE_KEY_JOB: "test-cache-${{ github.head_ref }}.${{ github.sha }}"
 
 permissions:
   contents: read
@@ -30,6 +28,12 @@ jobs:
     steps:
       - name: Checkout project sources
         uses: actions/checkout@v4
+      - name: Read Gradle version from wrapper properties
+        id: gradle-version
+        run: |
+          GRADLE_VERSION=$(grep '^distributionUrl=' gradle/wrapper/gradle-wrapper.properties \
+            | sed -E 's/.*gradle-([0-9.]+)-(bin|all)\.zip/\1/')
+          echo "version=$GRADLE_VERSION" >> "$GITHUB_OUTPUT"
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -38,7 +42,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: ${{env.GRADLE_VERSION}}
+          gradle-version: ${{steps.gradle-version.outputs.version}}
       - name: Gradle build
         run: gradle build ${{env.GRADLE_CLI_OPTS}}
 
@@ -52,6 +56,12 @@ jobs:
     steps:
       - name: Checkout project sources
         uses: actions/checkout@v4
+      - name: Read Gradle version from wrapper properties
+        id: gradle-version
+        run: |
+          GRADLE_VERSION=$(grep '^distributionUrl=' gradle/wrapper/gradle-wrapper.properties \
+            | sed -E 's/.*gradle-([0-9.]+)-(bin|all)\.zip/\1/')
+          echo "version=$GRADLE_VERSION" >> "$GITHUB_OUTPUT"
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -60,7 +70,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: ${{env.GRADLE_VERSION}}
+          gradle-version: ${{ steps.gradle-version.outputs.version }}
       - name: Gradle Publish
         run: gradle publish ${{env.GRADLE_CLI_OPTS}} -PmavenPassword=${{ secrets.SE_NEXUS_PASSWORD }} -PmavenUser=${{ secrets.SE_NEXUS_USER }}
         env:
@@ -68,7 +78,7 @@ jobs:
       - name: Generate and submit dependency graph
         uses: gradle/actions/dependency-submission@v6
         with:
-          gradle-version: ${{env.GRADLE_VERSION}}
+          gradle-version: ${{ steps.gradle-version.outputs.version }}
           additional-arguments: ${{ env.GRADLE_CLI_OPTS }} -PmavenPassword=${{ secrets.SE_NEXUS_PASSWORD }} -PmavenUser=${{ secrets.SE_NEXUS_USER }}
 
 

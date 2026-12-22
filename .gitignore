@@ -9,9 +9,7 @@ gen/
 .idea/
 .gradle
 build
-gradle/
-gradlew
-gradlew.bat
+gradle/**.jar
 ~$*
 .intellijPlatform/
 
