@@ -68,6 +68,7 @@ jobs:
       - name: Generate and submit dependency graph
         uses: gradle/actions/dependency-submission@v6
         with:
+          gradle-version: ${{env.GRADLE_VERSION}}
           additional-arguments: ${{ env.GRADLE_CLI_OPTS }} -PmavenPassword=${{ secrets.SE_NEXUS_PASSWORD }} -PmavenUser=${{ secrets.SE_NEXUS_USER }}
 
 
