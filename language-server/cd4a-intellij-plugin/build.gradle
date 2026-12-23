@@ -1,7 +1,7 @@
 plugins {
   id 'java'
   id 'de.monticore.language-server' version "$mc_version"
-  id "org.jetbrains.intellij.platform" version "2.6.0"
+  id "org.jetbrains.intellij.platform" version "2.7.0"
 }
 
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
@@ -16,7 +16,7 @@ java {
 }
 
 ecj {
-  compilerVersion = "3.43.0"
+  compilerVersion = "3.46.100"
 }
 
 // Add generated sources
