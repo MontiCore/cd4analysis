@@ -158,6 +158,17 @@ public class CDDiffUtil {
     return cd;
   }
   
+  public static Set<ASTCDType> getAllSuperClasses(ASTCDClass astcdClass, ASTCDCompilationUnit cd) {
+    
+    Set<ASTCDType> superTypes = getAllSuperTypes(astcdClass);
+    if (superTypes.isEmpty()) {
+      return Set.of();
+    }
+    
+    return getAllTypesFromCD(cd).stream().filter(type -> type instanceof ASTCDClass).filter(
+        superTypes::contains).collect(Collectors.toSet());
+  }
+  
   /**
    * A helper function to compute the transitive hull of all superclasses of a class astcdClass in
    * classes.
@@ -306,18 +317,17 @@ public class CDDiffUtil {
     return interfaces;
   }
   
-  /*
   /**
    * A helper function to compute the reflexive transitive hull of all super-types of type in cd.
    */
-  /*
+  //TODO remove
   @Deprecated
   public static Set<ASTCDType> getAllSuperTypes(ASTCDClass type, ASTCDDefinition cd) {
     Set<ASTCDType> superTypes = new LinkedHashSet<>();
     superTypes.addAll(getAllSuperclasses(type, cd.getCDClassesList()));
     superTypes.addAll(getAllInterfaces(type, cd.getCDInterfacesList()));
     return superTypes;
-  }*/
+  }
   
   /**
    * This version of the method uses CDInheritanceHelper.getAllSuper which utilizes a custom
@@ -342,7 +352,7 @@ public class CDDiffUtil {
   /**
    * A helper function to compute the reflexive transitive hull of all super-types of type in cd.
    */
-  /*
+  //TODO remove
   @Deprecated
   public static Set<ASTCDType> getAllSuperTypes(ASTCDType type, ASTCDDefinition cd) {
     if (type instanceof ASTCDClass) {
@@ -352,7 +362,7 @@ public class CDDiffUtil {
       return new LinkedHashSet<>(getAllInterfaces((ASTCDInterface) type, cd.getCDInterfacesList()));
     }
     return new LinkedHashSet<>();
-  }*/
+  }
   
   /** A helper function to compute all associations in cd that reference astcdType. */
   public static Set<ASTCDAssociation> getReferencingAssociations(ASTCDType astcdType,
