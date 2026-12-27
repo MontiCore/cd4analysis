@@ -455,7 +455,7 @@ public class CD2AlloyGenerator {
       
       // Computation of Superclasses
       for (ASTCDClass sub : classes) {
-        Set<ASTCDClass> superclasses = CDDiffUtil.getAllSuperclasses(sub, classes);
+        Set<ASTCDClass> superclasses = CDDiffUtil.getAllSuperclasses(sub);
         
         if (superclasses.contains(astcdClass)) {
           subs.add(sub);
@@ -504,7 +504,7 @@ public class CD2AlloyGenerator {
       // Compute the set of all classes implementing the interface.
       Set<ASTCDClass> impls = new LinkedHashSet<>();
       for (ASTCDClass astcdClass : classes) {
-        Set<ASTCDClass> superclasses = CDDiffUtil.getAllSuperclasses(astcdClass, classes);
+        Set<ASTCDClass> superclasses = CDDiffUtil.getAllSuperclasses(astcdClass);
         
         for (ASTCDClass superClass : superclasses) {
           Set<ASTCDInterface> implInterfaces = CDDiffUtil.getAllInterfaces(superClass);
@@ -706,9 +706,8 @@ public class CD2AlloyGenerator {
       // Computation of Superclasses
       Set<ASTCDInterface> allInterfaces = new LinkedHashSet<>(cd.getCDDefinition()
           .getCDInterfacesList());
-      Set<ASTCDType> superList = new LinkedHashSet<>(CDDiffUtil.getAllSuperclasses(astcdClass,
-          classes));
-      for (ASTCDClass superclass : CDDiffUtil.getAllSuperclasses(astcdClass, classes)) {
+      Set<ASTCDType> superList = new LinkedHashSet<>(CDDiffUtil.getAllSuperclasses(astcdClass));
+      for (ASTCDClass superclass : CDDiffUtil.getAllSuperclasses(astcdClass)) {
         superList.addAll(CDDiffUtil.getAllInterfaces(superclass));
       }
       
@@ -760,7 +759,7 @@ public class CD2AlloyGenerator {
     for (ASTCDClass astcdClass : cdClasses) {
       // Compute the attribute union of all superclasses
       Set<ASTCDAttribute> attributeUnion = new LinkedHashSet<>();
-      for (ASTCDClass attributeClass : CDDiffUtil.getAllSuperclasses(astcdClass, cdClasses)) {
+      for (ASTCDClass attributeClass : CDDiffUtil.getAllSuperclasses(astcdClass)) {
         attributeUnion.addAll(attributeClass.getCDAttributeList());
       }
       for (ASTCDInterface attributeInterface : CDDiffUtil.getAllInterfaces(astcdClass)) {
@@ -805,7 +804,7 @@ public class CD2AlloyGenerator {
     for (ASTCDClass astcdClass : cdClasses) {
       // All names of superclasses and their interfaces
       Set<String> superNames = new LinkedHashSet<>();
-      for (ASTCDClass superclass : CDDiffUtil.getAllSuperclasses(astcdClass, cdClasses)) {
+      for (ASTCDClass superclass : CDDiffUtil.getAllSuperclasses(astcdClass)) {
         // Add all names of super classes
         superNames.add(CDDiffUtil.escape2Alloy(superclass.getSymbol().getInternalQualifiedName()));
         
@@ -819,7 +818,7 @@ public class CD2AlloyGenerator {
       Set<String> fields = new LinkedHashSet<>();
       
       // All attributes of the superclasses
-      for (ASTCDClass superclass : CDDiffUtil.getAllSuperclasses(astcdClass, cdClasses)) {
+      for (ASTCDClass superclass : CDDiffUtil.getAllSuperclasses(astcdClass)) {
         for (ASTCDAttribute a : superclass.getCDAttributeList()) {
           fields.add(a.getName());
         }

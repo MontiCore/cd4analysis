@@ -215,8 +215,7 @@ public class ODGenHelper {
   
   public List<AssocStruct> getTgtAssocs(ASTCDClass astcdClass) {
     List<AssocStruct> assocStructs = new ArrayList<>();
-    Set<ASTCDClass> superClassSet = CDDiffUtil.getAllSuperclasses(astcdClass, srcCD
-        .getCDDefinition().getCDClassesList());
+    Set<ASTCDClass> superClassSet = CDDiffUtil.getAllSuperclasses(astcdClass);
     for (ASTCDClass superClass : superClassSet) {
       assocStructs.addAll(syn2SemDiffHelper.getOtherAssocs(superClass, true, false));
     }

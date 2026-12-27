@@ -251,8 +251,7 @@ public class CDSyntaxDiff extends SyntaxDiffHelper implements ICDSyntaxDiff {
       for (ASTCDClass classToCheck : classesToCheck) {
         for (ASTCDAttribute attribute : attributes) {
           if (!helper.isAttContainedInClass(attribute, classToCheck)) {
-            Set<ASTCDClass> classes = CDDiffUtil.getAllSuperclasses(classToCheck, helper.getSrcCD()
-                .getCDDefinition().getCDClassesList());
+            Set<ASTCDClass> classes = CDDiffUtil.getAllSuperclasses(classToCheck);
             classes.remove(astcdClass);
             boolean isContained = false;
             for (ASTCDClass superOfSub : classes) {

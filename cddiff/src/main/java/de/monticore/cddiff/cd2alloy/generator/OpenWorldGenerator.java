@@ -110,9 +110,8 @@ public class OpenWorldGenerator extends CD2AlloyGenerator {
       // Computation of Superclasses
       Set<ASTCDInterface> allInterfaces = new LinkedHashSet<>(cd.getCDDefinition()
           .getCDInterfacesList());
-      Set<ASTCDType> superList = new LinkedHashSet<>(CDDiffUtil.getAllSuperclasses(astcdClass,
-          classes));
-      for (ASTCDClass superclass : CDDiffUtil.getAllSuperclasses(astcdClass, classes)) {
+      Set<ASTCDType> superList = new LinkedHashSet<>(CDDiffUtil.getAllSuperclasses(astcdClass));
+      for (ASTCDClass superclass : CDDiffUtil.getAllSuperclasses(astcdClass)) {
         superList.addAll(CDDiffUtil.getAllInterfaces(superclass));
       }
       
