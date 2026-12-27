@@ -507,7 +507,7 @@ public class CD2AlloyGenerator {
         Set<ASTCDClass> superclasses = CDDiffUtil.getAllSuperclasses(astcdClass, classes);
         
         for (ASTCDClass superClass : superclasses) {
-          Set<ASTCDInterface> implInterfaces = CDDiffUtil.getAllInterfaces(superClass, interfaces);
+          Set<ASTCDInterface> implInterfaces = CDDiffUtil.getAllInterfaces(superClass);
           
           if (implInterfaces.contains(astcdInterface)) {
             impls.add(astcdClass);
@@ -709,7 +709,7 @@ public class CD2AlloyGenerator {
       Set<ASTCDType> superList = new LinkedHashSet<>(CDDiffUtil.getAllSuperclasses(astcdClass,
           classes));
       for (ASTCDClass superclass : CDDiffUtil.getAllSuperclasses(astcdClass, classes)) {
-        superList.addAll(CDDiffUtil.getAllInterfaces(superclass, allInterfaces));
+        superList.addAll(CDDiffUtil.getAllInterfaces(superclass));
       }
       
       // Output P0
@@ -763,8 +763,7 @@ public class CD2AlloyGenerator {
       for (ASTCDClass attributeClass : CDDiffUtil.getAllSuperclasses(astcdClass, cdClasses)) {
         attributeUnion.addAll(attributeClass.getCDAttributeList());
       }
-      for (ASTCDInterface attributeInterface : CDDiffUtil.getAllInterfaces(astcdClass,
-          cdInterfaces)) {
+      for (ASTCDInterface attributeInterface : CDDiffUtil.getAllInterfaces(astcdClass)) {
         attributeUnion.addAll(attributeInterface.getCDAttributeList());
       }
       
@@ -811,7 +810,7 @@ public class CD2AlloyGenerator {
         superNames.add(CDDiffUtil.escape2Alloy(superclass.getSymbol().getInternalQualifiedName()));
         
         // Add all names of implemented interfaces by this class
-        for (ASTCDInterface i : CDDiffUtil.getAllInterfaces(superclass, cdInterfaces)) {
+        for (ASTCDInterface i : CDDiffUtil.getAllInterfaces(superclass)) {
           superNames.add(CDDiffUtil.escape2Alloy(i.getSymbol().getInternalQualifiedName()));
         }
       }
@@ -827,7 +826,7 @@ public class CD2AlloyGenerator {
       }
       
       // All attributes of the superclasses
-      for (ASTCDInterface astcdInterface : CDDiffUtil.getAllInterfaces(astcdClass, cdInterfaces)) {
+      for (ASTCDInterface astcdInterface : CDDiffUtil.getAllInterfaces(astcdClass)) {
         for (ASTCDAttribute a : astcdInterface.getCDAttributeList()) {
           fields.add(a.getName());
         }

@@ -218,114 +218,28 @@ public class CDDiffUtil {
   }
   
   /**
-   * A helper function to compute the transitive hull of all interfaces implemented by a class
-   * superClass in environment classes.
+   * A helper function to compute the reflexive transitive hull of all super-interfaces of a type
+   * using {@link #getAllSuperTypes(ASTCDType)}
+   *
+   * @param type the {@link ASTCDType} whose super-interfaces are collected
+   * @return a set of {@link ASTCDInterface} nodes representing all super-interfaces of the given
+   * type
    */
-  @Deprecated
-  public static Set<ASTCDInterface> getAllInterfaces(ASTCDClass superClass,
-      Collection<ASTCDInterface> allowedInterfaces) {
-    // Initialize variables
-    Set<ASTCDInterface> interfaces = new LinkedHashSet<>();
-    LinkedList<ASTCDInterface> toProcess = new LinkedList<>();
-    
-    // Add all interfaces of the superclass to the processing List
-    
-    String interfaceName;
-    for (ASTMCObjectType objectType : superClass.getInterfaceList()) {
-      SymTypeExpression symtype = TypeCheck3.symTypeFromAST(objectType);
-      if (!symtype.isObscureType() && symtype.getSourceInfo().getSourceSymbol().isPresent()) {
-        ISymbol symbol = symtype.getSourceInfo().getSourceSymbol().get();
-        if (symbol instanceof CDTypeSymbol) {
-          interfaceName = ((CDTypeSymbol) symbol).getInternalQualifiedName();
-        }
-        else {
-          continue;
-        }
-      }
-      else {
-        continue;
-      }
-      
-      for (ASTCDInterface allowedInterface : allowedInterfaces) {
-        if (interfaceName.equals(allowedInterface.getSymbol().getInternalQualifiedName())) {
-          toProcess.add(allowedInterface);
-          break;
-        }
-      }
-    }
-    
-    // Add all interfaces implemented by superclass or its superclasses and
-    // implemented interfaces
-    while (!toProcess.isEmpty()) {
-      // Pop element from processing list and add it to the result
-      ASTCDInterface currentInterface = toProcess.pop();
-      interfaces.add(currentInterface);
-      
-      // Add all interfaces implemented by the current interface to the
-      // processing list
-      for (ASTMCObjectType objectType : currentInterface.getInterfaceList()) {
-        SymTypeExpression symtype = TypeCheck3.symTypeFromAST(objectType);
-        if (!symtype.isObscureType() && symtype.getSourceInfo().getSourceSymbol().isPresent()) {
-          ISymbol symbol = symtype.getSourceInfo().getSourceSymbol().get();
-          if (symbol instanceof CDTypeSymbol) {
-            interfaceName = ((CDTypeSymbol) symbol).getInternalQualifiedName();
-          }
-          else {
-            continue;
-          }
-        }
-        else {
-          continue;
-        }
-        
-        for (ASTCDInterface allowedInterface : allowedInterfaces) {
-          if (interfaceName.equals(allowedInterface.getSymbol().getInternalQualifiedName())) {
-            toProcess.add(allowedInterface);
-            break;
-          }
-        }
-      }
-    }
-    
-    return interfaces;
-  }
-  
-  /**
-   * A helper function to compute the reflexive transitive hull of all super-interfaces of an
-   * interface in allowedInterfaces.
-   */
-  @Deprecated
-  public static Set<ASTCDInterface> getAllInterfaces(ASTCDInterface astcdInterface,
-      Collection<ASTCDInterface> allowedInterfaces) {
-    Set<ASTCDInterface> interfaces = new LinkedHashSet<>();
-    interfaces.add(astcdInterface);
-    
-    Set<ASTCDInterface> remaining = new LinkedHashSet<>(allowedInterfaces);
-    remaining.remove(astcdInterface);
-    
-    for (SymTypeExpression typeExp : astcdInterface.getSymbol().getInterfaceList()) {
-      for (ASTCDInterface superInterface : allowedInterfaces) {
-        if (((CDTypeSymbol) typeExp.getTypeInfo()).getInternalQualifiedName().equals(superInterface
-            .getSymbol().getInternalQualifiedName())) {
-          interfaces.add(superInterface);
-          remaining.remove(superInterface);
-          interfaces.addAll(getAllInterfaces(superInterface, remaining));
-        }
-      }
-    }
-    
-    return interfaces;
+  public static Set<ASTCDInterface> getAllInterfaces(ASTCDType type) {
+    Set<ASTCDType> superTypes = getAllSuperTypes(type);
+    return superTypes.stream().filter(i -> i instanceof ASTCDInterface).map(i -> (ASTCDInterface) i)
+        .collect(Collectors.toSet());
   }
   
   /**
    * A helper function to compute the reflexive transitive hull of all super-types of type in cd.
    */
-  //TODO remove
+  //TODO remove after dependencies have been updated
   @Deprecated
   public static Set<ASTCDType> getAllSuperTypes(ASTCDClass type, ASTCDDefinition cd) {
     Set<ASTCDType> superTypes = new LinkedHashSet<>();
     superTypes.addAll(getAllSuperclasses(type, cd.getCDClassesList()));
-    superTypes.addAll(getAllInterfaces(type, cd.getCDInterfacesList()));
+    superTypes.addAll(getAllInterfaces(type));
     return superTypes;
   }
   
@@ -352,14 +266,14 @@ public class CDDiffUtil {
   /**
    * A helper function to compute the reflexive transitive hull of all super-types of type in cd.
    */
-  //TODO remove
+  //TODO remove after all dependencies have been updated
   @Deprecated
   public static Set<ASTCDType> getAllSuperTypes(ASTCDType type, ASTCDDefinition cd) {
     if (type instanceof ASTCDClass) {
       return getAllSuperTypes((ASTCDClass) type, cd);
     }
     if (type instanceof ASTCDInterface) {
-      return new LinkedHashSet<>(getAllInterfaces((ASTCDInterface) type, cd.getCDInterfacesList()));
+      return new LinkedHashSet<>(getAllInterfaces(type));
     }
     return new LinkedHashSet<>();
   }
